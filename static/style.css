@@ -1,0 +1,140 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-tap-highlight-color: transparent;
+}
+
+:root {
+    --accent: #FF4500;
+    --bg: #0a0a0b;
+    --border: #1f1f22;
+    --text: #f0f0f2;
+    --text-dim: #7a7a80;
+    --text-faint: #48484e;
+}
+
+html, body {
+    background: var(--bg);
+    min-height: 100vh;
+}
+
+body {
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", sans-serif;
+    padding: 28px 20px 60px;
+    max-width: 640px;
+    margin: 0 auto;
+    -webkit-font-smoothing: antialiased;
+}
+
+header {
+    margin-bottom: 28px;
+}
+
+.header-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 18px;
+}
+
+.header-label {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: var(--text-dim);
+    text-transform: uppercase;
+}
+
+.unread-count {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    color: var(--accent);
+    text-transform: uppercase;
+}
+
+header h1 {
+    font-size: 32px;
+    font-weight: 700;
+    letter-spacing: -1px;
+    line-height: 1.1;
+    color: var(--text);
+    margin-bottom: 6px;
+}
+
+.subtitle {
+    font-size: 13px;
+    color: var(--text-dim);
+    font-weight: 400;
+    letter-spacing: -0.1px;
+    font-style: italic;
+}
+
+main {
+    display: flex;
+    flex-direction: column;
+}
+
+.post {
+    position: relative;
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 18px 4px;
+    text-decoration: none;
+    color: var(--text);
+    border-bottom: 1px solid var(--border);
+    transition: opacity 0.2s ease;
+}
+
+.post:last-child {
+    border-bottom: none;
+}
+
+.post-indicator {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--accent);
+    margin-top: 9px;
+    flex-shrink: 0;
+    transition: background 0.2s ease;
+}
+
+.post-body {
+    flex: 1;
+    min-width: 0;
+}
+
+.post-title {
+    font-size: 15px;
+    font-weight: 500;
+    line-height: 1.45;
+    letter-spacing: -0.2px;
+    color: var(--text);
+}
+
+.post.read {
+    opacity: 0.35;
+}
+
+.post.read .post-indicator {
+    background: transparent;
+    border: 1px solid var(--text-faint);
+}
+
+.post.read .post-title {
+    font-weight: 400;
+}
+
+footer {
+    margin-top: 40px;
+    text-align: center;
+    font-size: 11px;
+    color: var(--text-faint);
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    font-weight: 600;
+}

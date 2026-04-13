@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0a0a0b">
+    <title>Reader</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <header>
+        <div class="header-top">
+            <span class="header-label">READER</span>
+            <span class="unread-count" id="unreadCount">—</span>
+        </div>
+        <h1>r/stocks</h1>
+        <p class="subtitle">Read it. Close the app. Go outside.</p>
+    </header>
+    <main id="feed">
+        {% for post in posts %}
+            <a class="post" href="{{ post.link }}" data-id="{{ post.link }}">
+                <div class="post-indicator"></div>
+                <div class="post-body">
+                    <div class="post-title">{{ post.title }}</div>
+                </div>
+            </a>
+        {% endfor %}
+    </main>
+    <footer>
+        <span>— end of feed —</span>
+    </footer>
+    <script>
+        // Mark posts as read using localStorage (temporary, until Stage 3 SQLite)
+        const readPosts = JSON.parse(localStorage.getItem('readPosts') || '[]');
+        const posts = document.querySelectorAll('.post');
+        const unreadCountEl = document.getElementById('unreadCount');
+
+        function updateUnreadCount() {
+            const unread = Array.from(posts).filter(p => !readPosts.includes(p.dataset.id)).length;
+            unreadCountEl.textContent = unread + ' unread';
+        }
+
+        posts.forEach(post => {
+            if (readPosts.includes(post.dataset.id)) {
+                post.classList.add('read');
+            }
+            post.addEventListener('click', () => {
+                if (!readPosts.includes(post.dataset.id)) {
+                    readPosts.push(post.dataset.id);
+                    localStorage.setItem('readPosts', JSON.stringify(readPosts));
+                    post.classList.add('read');
+                    updateUnreadCount();
+                }
+            });
+        });
+
+        updateUnreadCount();
+    </script>
+</body>
+</html>
